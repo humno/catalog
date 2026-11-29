@@ -1,6 +1,6 @@
-# imprint-catalog
+# humno/catalog
 
-How imprint installs things. App recipes, distros, window managers and bootloaders, read offline from the commit imprint pins.
+How humno installs things. App recipes, distros, window managers and bootloaders, read offline from the commit humno pins.
 
 ## What is here
 
@@ -8,6 +8,6 @@ How imprint installs things. App recipes, distros, window managers and bootloade
 - `curated/distros/`, `curated/window-managers/`, `curated/bootloaders/`: the entries written by hand, in TOML.
 
 Every entry has an `id` of lowercase words joined by hyphens, and every file is named after its `id`.
-imprint reads this repository from its `catalog` submodule, pinned to one commit, so two machines on
-the same imprint commit install the same packages. Your own entries go in your data repo under
+humno reads this repository from its `catalog` submodule, pinned to one commit, so two machines on
+the same humno commit install the same packages. Your own entries go in your data repo under
 `catalog/`, and replace an entry here with the same `id`.
