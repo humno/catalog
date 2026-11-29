@@ -1,3 +1,3 @@
 kind: generic
-title: imprint-catalog
-description: How imprint installs things. App recipes, distros, window managers and bootloaders, read offline from the commit imprint pins.
+title: humno/catalog
+description: How humno installs things. App recipes, distros, window managers and bootloaders, read offline from the commit humno pins.

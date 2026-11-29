@@ -1,0 +1,7 @@
+{
+  "format": 2,
+  "name": "catalog",
+  "importName": "catalog",
+  "homes": [{ "provider": "github", "account": "humno" }],
+  "description": "How humno installs things: app recipes, distros, window managers, bootloaders"
+}
