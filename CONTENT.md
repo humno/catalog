@@ -51,12 +51,13 @@ local = ["cache/"]
   | `backup` | kept by the backup, not carried to other devices |
   | `local` | never leaves the device |
 
-  A path is in at most one class, and the most specific path wins, so `local = ["assets/"]` carves a folder out of
-  `portable = ["."]`. `own_sync = true` says the app carries its data itself through an account: nothing is synced,
+  A path has one spelling: no `:`, no backslash, and no `.`, `..` or empty segment inside it. It is in at most one
+  class, and the most specific path wins, so `local = ["assets/"]` carves a folder out of `portable = ["."]`. `own_sync = true` says the app carries its data itself through an account: nothing is synced,
   and only `local` may be listed. `files` other than `own_sync` needs `locations`. An app with no `files` is local.
 - `sources` names where every location and path was read: the app's documentation or a seed
   (`mackup:<cfg>`, `ludusavi:<title>`). `unverified` lists the keys nobody has confirmed yet, as dotted paths
-  (`locations.flatpak`, `files.portable`); `notes` is free text.
+  (`locations.flatpak`, `files.portable`), so a key that itself contains a dot cannot be named; `notes` is free
+  text.
 - `category`, `tags`, `services`, `config` and `config_files` are as in the generated entries. The top-level keys
   come before the first table, or TOML files them under it.
 
