@@ -25,4 +25,5 @@ macos = "~/Library/Application Support/minecraft"
 
 [files]
 portable = ["."]
+priority = 50
 local = ["assets/", "libraries/", "versions/", "logs/"]

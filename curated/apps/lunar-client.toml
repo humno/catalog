@@ -31,3 +31,4 @@ macos = "~/.lunarclient"
 
 [files]
 portable = ["."]
+priority = 50

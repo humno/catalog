@@ -25,4 +25,5 @@ macos = "~/Library/Application Support/ModrinthApp"
 
 [files]
 portable = ["profiles/"]
+priority = 50
 local = ["meta/", "caches/", "launcher_logs/"]

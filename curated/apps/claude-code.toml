@@ -1,0 +1,30 @@
+id = "claude-code"
+name = "Claude Code"
+category = "development"
+sources = [
+    "https://code.claude.com/docs/en/settings",
+    "https://aur.archlinux.org/packages/claude-code",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+    "the folder of Claude Code 2.1.332 on Windows, read 2026-11-30 (names only)",
+]
+unverified = ["locations.linux", "locations.macos"]
+notes = "projects/ holds a folder per working directory (its path with every character outside A-Z, a-z and 0-9 made '-'): the transcripts and the auto memory. humno-setup files the projects of a working directory on the drive under one shared name and links each device's own name to it. settings.json and CLAUDE.md are stored as templates, since hooks call PowerShell on Windows. Credentials, plugins, history and every cache stay on the device."
+
+[install]
+
+[install.arch]
+aur = ["claude-code"]
+
+[install.windows]
+winget = ["Anthropic.ClaudeCode"]
+
+[locations]
+windows = "%USERPROFILE%/.claude"
+linux = "~/.claude"
+macos = "~/.claude"
+
+[files]
+settings = ["settings.json", "CLAUDE.md"]
+portable = ["projects/"]
+priority = 80
+local = ["plugins/", "cache/", "file-history/", "session-env/", "sessions/", "shell-snapshots/", "history.jsonl", ".credentials.json"]

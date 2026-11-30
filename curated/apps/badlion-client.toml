@@ -22,4 +22,5 @@ windows = "%APPDATA%/Badlion Client"
 
 [files]
 portable = ["."]
+priority = 50
 local = ["logs/"]
