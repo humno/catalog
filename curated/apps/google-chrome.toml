@@ -1,0 +1,21 @@
+id = "google-chrome"
+name = "Google Chrome"
+category = "browsers"
+sources = [
+    "https://support.google.com/chrome/answer/185277",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+
+[install]
+
+[install.arch]
+aur = ["google-chrome-stable"]
+
+[install.fedora]
+flatpak = ["com.google.Chrome"]
+
+[install.windows]
+winget = ["Google.Chrome"]
+
+[files]
+own_sync = true

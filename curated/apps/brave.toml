@@ -1,0 +1,34 @@
+id = "brave"
+name = "Brave"
+category = "browsers"
+sources = [
+    "https://github.com/brave/brave-browser/wiki/Brave-Sync-v2",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "Brave Sync joins devices through a sync chain, not an account."
+
+[install]
+
+[install.arch]
+aur = ["brave-bin"]
+
+[install.debian]
+packages = ["brave-browser"]
+repo_setup = [
+    "curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg",
+    "echo 'deb [signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main' > /etc/apt/sources.list.d/brave-browser-release.list",
+]
+
+[install.fedora]
+packages = ["brave-browser"]
+repo_setup = [
+    "dnf install -y dnf-plugins-core",
+    "dnf config-manager --add-repo https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo",
+    "rpm --import https://brave-browser-rpm-release.s3.brave.com/brave-core.asc",
+]
+
+[install.windows]
+winget = ["Brave.Brave"]
+
+[files]
+own_sync = true

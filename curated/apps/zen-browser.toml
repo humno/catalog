@@ -1,0 +1,19 @@
+id = "zen-browser"
+name = "Zen Browser"
+category = "browsers"
+sources = [
+    "https://docs.zen-browser.app/ (faq: Firefox Sync with a Mozilla account)",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+    "https://flathub.org/apps/app.zen_browser.zen",
+]
+
+[install]
+
+[install.arch]
+flatpak = ["app.zen_browser.zen"]
+
+[install.windows]
+winget = ["Zen-Team.Zen-Browser"]
+
+[files]
+own_sync = true

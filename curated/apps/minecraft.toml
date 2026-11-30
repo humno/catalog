@@ -1,0 +1,28 @@
+id = "minecraft"
+name = "Minecraft Launcher"
+category = "gaming"
+sources = [
+    "ludusavi:Minecraft: Java Edition",
+    "https://aur.archlinux.org/packages/minecraft-launcher",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+unverified = ["locations.flatpak", "files.local"]
+notes = "The whole folder is portable (worlds, packs, options); the seed confirms saves/ and options.txt, the local folders are the launcher's downloads."
+
+[install]
+
+[install.arch]
+aur = ["minecraft-launcher"]
+
+[install.windows]
+winget = ["Mojang.MinecraftLauncher"]
+
+[locations]
+windows = "%APPDATA%/.minecraft"
+linux = "~/.minecraft"
+flatpak = "~/.var/app/com.mojang.Minecraft/.minecraft"
+macos = "~/Library/Application Support/minecraft"
+
+[files]
+portable = ["."]
+local = ["assets/", "libraries/", "versions/", "logs/"]

@@ -1,0 +1,24 @@
+id = "maven"
+name = "Maven"
+category = "development"
+sources = [
+    "https://maven.apache.org/settings.html",
+    "mackup:maven",
+    "https://archlinux.org/packages/extra/any/maven/",
+]
+notes = "No winget package exists. settings.xml may hold server credentials, so it is encrypted too."
+
+[install]
+
+[install.arch]
+packages = ["maven"]
+
+[locations]
+windows = "%USERPROFILE%/.m2"
+linux = "~/.m2"
+macos = "~/.m2"
+
+[files]
+settings = ["settings.xml", "settings-security.xml", "toolchains.xml"]
+encrypted = ["settings.xml", "settings-security.xml"]
+local = ["repository/"]

@@ -1,0 +1,20 @@
+id = "telegram"
+name = "Telegram"
+category = "communication"
+sources = [
+    "https://telegram.org/faq",
+    "https://archlinux.org/packages/extra/x86_64/telegram-desktop/",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "tdata holds the session key: it stays on the device, a new device logs in again."
+
+[install]
+
+[install.arch]
+packages = ["telegram-desktop"]
+
+[install.windows]
+winget = ["Telegram.TelegramDesktop"]
+
+[files]
+own_sync = true

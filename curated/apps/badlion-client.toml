@@ -1,0 +1,25 @@
+id = "badlion-client"
+name = "Badlion Client"
+category = "gaming"
+sources = [
+    "https://www.badlion.net/forum/thread/256013",
+    "https://aur.archlinux.org/packages/badlion-client",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+unverified = ["locations.windows", "files.portable"]
+notes = "No Linux or macOS folder found. The in-game settings sit in .minecraft, which minecraft carries."
+
+[install]
+
+[install.arch]
+aur = ["badlion-client"]
+
+[install.windows]
+winget = ["Badlion.BadlionClient"]
+
+[locations]
+windows = "%APPDATA%/Badlion Client"
+
+[files]
+portable = ["."]
+local = ["logs/"]

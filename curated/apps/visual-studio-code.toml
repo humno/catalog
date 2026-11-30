@@ -1,0 +1,51 @@
+id = "visual-studio-code"
+name = "Visual Studio Code"
+category = "development"
+sources = [
+    "https://code.visualstudio.com/docs/configure/settings",
+    "mackup:vscode",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "Its own Settings Sync stays off: chezmoi carries the settings. config.files still writes a first settings.json at install, which the setup tool must take over."
+
+[install]
+
+[install.arch]
+aur = ["visual-studio-code-bin"]
+
+[install.debian]
+packages = ["code"]
+repo_setup = [
+    "curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-archive-keyring.gpg",
+    "echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft-archive-keyring.gpg] https://packages.microsoft.com/repos/code stable main' > /etc/apt/sources.list.d/vscode.list",
+]
+
+[install.fedora]
+packages = ["code"]
+repo_setup = [
+    "rpm --import https://packages.microsoft.com/keys/microsoft.asc",
+    "echo '[code]' > /etc/yum.repos.d/vscode.repo",
+    "echo 'name=Visual Studio Code' >> /etc/yum.repos.d/vscode.repo",
+    "echo 'baseurl=https://packages.microsoft.com/yumrepos/vscode' >> /etc/yum.repos.d/vscode.repo",
+    "echo 'enabled=1' >> /etc/yum.repos.d/vscode.repo",
+    "echo 'gpgcheck=1' >> /etc/yum.repos.d/vscode.repo",
+    "echo 'gpgkey=https://packages.microsoft.com/keys/microsoft.asc' >> /etc/yum.repos.d/vscode.repo",
+]
+
+[install.windows]
+winget = ["Microsoft.VisualStudioCode"]
+
+[locations]
+windows = "%APPDATA%/Code/User"
+linux = "~/.config/Code/User"
+macos = "~/Library/Application Support/Code/User"
+
+[files]
+settings = ["settings.json", "keybindings.json", "snippets/", "prompts/"]
+
+[config]
+extensions = ["vscodevim.vim"]
+
+[[config.files]]
+path = "~/.config/Code/User/settings.json"
+content = "{\n  \"telemetry.telemetryLevel\": \"off\",\n  \"editor.renderWhitespace\": \"boundary\",\n  \"files.trimTrailingWhitespace\": true\n}\n"

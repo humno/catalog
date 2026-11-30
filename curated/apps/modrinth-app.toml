@@ -1,0 +1,28 @@
+id = "modrinth-app"
+name = "Modrinth App"
+category = "gaming"
+sources = [
+    "https://support.modrinth.com/en/articles/8797641-modrinth-app-storage-folder-location",
+    "https://flathub.org/apps/com.modrinth.ModrinthApp",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+unverified = ["locations.flatpak", "files.portable", "files.local"]
+notes = "The storage folder can be moved in the app's settings."
+
+[install]
+
+[install.arch]
+flatpak = ["com.modrinth.ModrinthApp"]
+
+[install.windows]
+winget = ["Modrinth.ModrinthApp"]
+
+[locations]
+windows = "%APPDATA%/ModrinthApp"
+linux = "~/.local/share/ModrinthApp"
+flatpak = "~/.var/app/com.modrinth.ModrinthApp/data/ModrinthApp"
+macos = "~/Library/Application Support/ModrinthApp"
+
+[files]
+portable = ["profiles/"]
+local = ["meta/", "caches/", "launcher_logs/"]

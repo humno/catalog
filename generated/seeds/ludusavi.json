@@ -1,0 +1,75 @@
+{
+  "source": {
+    "repository": "mtkennerly/ludusavi-manifest",
+    "commit": "c6252616e2486e6f3d0043cb66b85d4dfb69b6fc",
+    "path": "data/manifest.yaml",
+    "licence": "MIT; data compiled from PCGamingWiki, CC BY-NC-SA 3.0"
+  },
+  "games": {
+    "minecraft": {
+      "title": "Minecraft: Java Edition",
+      "files": {
+        "<home>/.minecraft/options.txt": {
+          "tags": [
+            "config"
+          ],
+          "when": [
+            {
+              "os": "linux"
+            }
+          ]
+        },
+        "<home>/.minecraft/saves": {
+          "tags": [
+            "save"
+          ],
+          "when": [
+            {
+              "os": "linux"
+            }
+          ]
+        },
+        "<home>/Library/Application Support/minecraft/options.txt": {
+          "tags": [
+            "config"
+          ],
+          "when": [
+            {
+              "os": "mac"
+            }
+          ]
+        },
+        "<home>/Library/Application Support/minecraft/saves": {
+          "tags": [
+            "save"
+          ],
+          "when": [
+            {
+              "os": "mac"
+            }
+          ]
+        },
+        "<winAppData>/.minecraft/options.txt": {
+          "tags": [
+            "config"
+          ],
+          "when": [
+            {
+              "os": "windows"
+            }
+          ]
+        },
+        "<winAppData>/.minecraft/saves": {
+          "tags": [
+            "save"
+          ],
+          "when": [
+            {
+              "os": "windows"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

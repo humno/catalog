@@ -1,0 +1,27 @@
+id = "kubectl"
+name = "kubectl"
+category = "containers"
+sources = [
+    "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/",
+    "https://kubernetes.io/docs/reference/kubectl/kubectl/",
+    "mackup:kubectl",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+
+[install]
+
+[install.arch]
+packages = ["kubectl"]
+
+[install.windows]
+winget = ["Kubernetes.kubectl"]
+
+[locations]
+windows = "%USERPROFILE%/.kube"
+linux = "~/.kube"
+macos = "~/.kube"
+
+[files]
+settings = ["config"]
+encrypted = ["config"]
+local = ["cache/"]

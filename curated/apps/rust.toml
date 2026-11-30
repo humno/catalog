@@ -1,0 +1,32 @@
+id = "rust"
+name = "Rust (rustup)"
+category = "development"
+sources = [
+    "https://rust-lang.github.io/rustup/environment-variables.html",
+    "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+    "mackup:rust",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "Toolchains and cargo's caches are re-fetched on each device. Mackup lists .cargo/config.toml as a setting; it is not on the whitelist."
+
+[install]
+
+[install.arch]
+packages = ["rustup"]
+
+[install.debian]
+repo_setup = ["curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"]
+
+[install.fedora]
+repo_setup = ["curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"]
+
+[install.windows]
+winget = ["Rustlang.Rustup"]
+
+[locations]
+windows = "%USERPROFILE%"
+linux = "~"
+macos = "~"
+
+[files]
+local = [".rustup/", ".cargo/"]

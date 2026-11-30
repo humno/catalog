@@ -1,0 +1,33 @@
+id = "lunar-client"
+name = "Lunar Client"
+category = "gaming"
+sources = [
+    "https://support.lunarclient.com/support/solutions/articles/60000714510-login-issues",
+    "https://aur.archlinux.org/packages/lunar-client",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+unverified = [
+    "locations.windows",
+    "locations.linux",
+    "locations.flatpak",
+    "locations.macos",
+    "files.portable",
+]
+notes = "Carried whole until its layout is known; the support article was read only through a search snippet."
+
+[install]
+
+[install.arch]
+aur = ["lunar-client"]
+
+[install.windows]
+winget = ["Moonsworth.LunarClient"]
+
+[locations]
+windows = "%USERPROFILE%/.lunarclient"
+linux = "~/.lunarclient"
+flatpak = "~/.var/app/com.lunarclient.LunarClient/.lunarclient"
+macos = "~/.lunarclient"
+
+[files]
+portable = ["."]

@@ -1,0 +1,20 @@
+id = "discord"
+name = "Discord"
+category = "communication"
+sources = [
+    "https://archlinux.org/packages/extra/x86_64/discord/",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+unverified = ["files.own_sync"]
+notes = "Messages and servers live on Discord's side; some desktop settings stay on the device."
+
+[install]
+
+[install.arch]
+packages = ["discord"]
+
+[install.windows]
+winget = ["Discord.Discord"]
+
+[files]
+own_sync = true

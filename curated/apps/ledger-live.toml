@@ -1,0 +1,20 @@
+id = "ledger-live"
+name = "Ledger Live"
+category = "utilities"
+sources = [
+    "https://www.ledger.com/academy/topics/ledgersolutions/ledger-sync",
+    "https://aur.archlinux.org/packages/ledger-live-bin",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "Ledger Sync is opt-in and keyed by the signer, not an account; the accounts can always be restored from the device."
+
+[install]
+
+[install.arch]
+aur = ["ledger-live-bin"]
+
+[install.windows]
+winget = ["LedgerHQ.LedgerLive"]
+
+[files]
+own_sync = true

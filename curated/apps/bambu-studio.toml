@@ -1,0 +1,28 @@
+id = "bambu-studio"
+name = "Bambu Studio"
+category = "3d-printing"
+sources = [
+    "https://forum.bambulab.com/t/file-location-for-filament-user-presets/5380",
+    "https://flathub.org/apps/com.bambulab.BambuStudio",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+unverified = ["locations.linux", "locations.flatpak", "locations.macos", "files.local"]
+notes = "user/<cloud id>/ holds the presets (user/default/ when signed out); they also sync with a Bambu account when signed in. Where the printers list lives is not known yet, so nothing is portable."
+
+[install]
+
+[install.arch]
+flatpak = ["com.bambulab.BambuStudio"]
+
+[install.windows]
+winget = ["Bambulab.Bambustudio"]
+
+[locations]
+windows = "%APPDATA%/BambuStudio"
+linux = "~/.config/BambuStudio"
+flatpak = "~/.var/app/com.bambulab.BambuStudio/config/BambuStudio"
+macos = "~/Library/Application Support/BambuStudio"
+
+[files]
+settings = ["user/"]
+local = ["log/", "system/"]

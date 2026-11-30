@@ -1,0 +1,24 @@
+# The records import_seeds.py takes from each seed: catalog id = the upstream record.
+
+[mackup]
+repository = "lra/mackup"
+commit = "4634738bd0e146f77a2177d5ff43a2b2c67e4fc6"
+licence = "GPL-3.0"
+
+[mackup.applications]
+docker = "docker"
+git = "git"
+jetbrains-toolbox = "intellijidea"
+kubectl = "kubectl"
+maven = "maven"
+nodejs = "npm"
+rust = "rust"
+visual-studio-code = "vscode"
+
+[ludusavi]
+repository = "mtkennerly/ludusavi-manifest"
+commit = "c6252616e2486e6f3d0043cb66b85d4dfb69b6fc"
+licence = "MIT; data compiled from PCGamingWiki, CC BY-NC-SA 3.0"
+
+[ludusavi.games]
+minecraft = "Minecraft: Java Edition"

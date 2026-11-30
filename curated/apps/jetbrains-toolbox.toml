@@ -1,0 +1,40 @@
+id = "jetbrains-toolbox"
+name = "JetBrains Toolbox"
+category = "development"
+sources = [
+    "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html",
+    "mackup:intellijidea",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "The settings of every IDE the Toolbox installs, one folder per product and version. Their own settings sync stays off. Caches and logs are outside this folder."
+
+[install]
+
+[install.arch]
+aur = ["jetbrains-toolbox"]
+
+[install.debian]
+repo_setup = [
+    "wget -qO /tmp/jetbrains-toolbox.tar.gz 'https://download.jetbrains.com/toolbox/jetbrains-toolbox-2.5.2.35332.tar.gz'",
+    "tar -xzf /tmp/jetbrains-toolbox.tar.gz -C /opt/",
+    "ln -sf /opt/jetbrains-toolbox-*/jetbrains-toolbox /usr/local/bin/jetbrains-toolbox",
+]
+
+[install.fedora]
+repo_setup = [
+    "wget -qO /tmp/jetbrains-toolbox.tar.gz 'https://download.jetbrains.com/toolbox/jetbrains-toolbox-2.5.2.35332.tar.gz'",
+    "tar -xzf /tmp/jetbrains-toolbox.tar.gz -C /opt/",
+    "ln -sf /opt/jetbrains-toolbox-*/jetbrains-toolbox /usr/local/bin/jetbrains-toolbox",
+]
+
+[install.windows]
+winget = ["JetBrains.Toolbox"]
+
+[locations]
+windows = "%APPDATA%/JetBrains"
+linux = "~/.config/JetBrains"
+macos = "~/Library/Application Support/JetBrains"
+
+[files]
+settings = ["*/"]
+local = ["*/plugins/"]

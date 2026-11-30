@@ -1,0 +1,19 @@
+id = "spotify"
+name = "Spotify"
+category = "media"
+sources = [
+    "https://support.spotify.com/us/article/save-music/",
+    "https://aur.archlinux.org/packages/spotify",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+
+[install]
+
+[install.arch]
+aur = ["spotify"]
+
+[install.windows]
+winget = ["Spotify.Spotify"]
+
+[files]
+own_sync = true

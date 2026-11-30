@@ -1,0 +1,35 @@
+id = "git"
+name = "Git + base-devel"
+category = "development"
+sources = [
+    "https://git-scm.com/docs/git-config",
+    "mackup:git",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+
+[install]
+
+[install.arch]
+packages = ["base-devel", "git", "wget", "curl"]
+
+[install.debian]
+packages = ["build-essential", "git", "wget", "curl"]
+
+[install.fedora]
+packages = ["git", "wget", "curl", "@development-tools"]
+
+[install.windows]
+winget = ["Git.Git"]
+
+[locations]
+windows = "%USERPROFILE%"
+linux = "~"
+macos = "~"
+
+[files]
+settings = [".gitconfig", ".config/git/"]
+
+[config]
+post_install = [
+    "git config --system init.defaultBranch main || git config --global init.defaultBranch main",
+]

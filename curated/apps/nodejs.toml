@@ -1,0 +1,30 @@
+id = "nodejs"
+name = "Node.js + npm"
+category = "development"
+sources = [
+    "https://docs.npmjs.com/cli/v10/configuring-npm/folders",
+    "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
+]
+notes = "npm's cache. Mackup lists .npmrc as a setting; it is not on the whitelist and can hold tokens, so it stays local."
+
+[install]
+
+[install.arch]
+packages = ["nodejs", "npm"]
+
+[install.debian]
+packages = ["nodejs", "npm"]
+
+[install.fedora]
+packages = ["nodejs", "npm"]
+
+[install.windows]
+winget = ["OpenJS.NodeJS"]
+
+[locations]
+windows = "%LOCALAPPDATA%/npm-cache"
+linux = "~/.npm"
+macos = "~/.npm"
+
+[files]
+local = ["."]
