@@ -58,7 +58,7 @@ local = ["cache/"]
   (`mackup:<cfg>`, `ludusavi:<title>`). `unverified` lists the keys nobody has confirmed yet, as dotted paths
   (`locations.flatpak`, `files.portable`), so a key that itself contains a dot cannot be named; `notes` is free
   text.
-- `category`, `tags`, `services`, `config` and `config_files` are as in the generated entries. The top-level keys
+- `category`, `tags`, `services`, `config` and `config_files` are as in the generated entries. A `config.files` path may not be one of the entry's `settings`: those belong to the setup tool, which carries them through chezmoi, so no file has two owners. The top-level keys
   come before the first table, or TOML files them under it.
 
 `humno validate` checks every rule above.

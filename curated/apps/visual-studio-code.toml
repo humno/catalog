@@ -6,7 +6,7 @@ sources = [
     "mackup:vscode",
     "https://github.com/microsoft/winget-pkgs (the manifest folder of each winget id)",
 ]
-notes = "Its own Settings Sync stays off: chezmoi carries the settings. config.files still writes a first settings.json at install, which the setup tool must take over."
+notes = "Its own Settings Sync stays off: chezmoi carries the settings, so nothing here writes them; the first settings.json is the one stored in the data repo."
 
 [install]
 
@@ -45,7 +45,3 @@ settings = ["settings.json", "keybindings.json", "snippets/", "prompts/"]
 
 [config]
 extensions = ["vscodevim.vim"]
-
-[[config.files]]
-path = "~/.config/Code/User/settings.json"
-content = "{\n  \"telemetry.telemetryLevel\": \"off\",\n  \"editor.renderWhitespace\": \"boundary\",\n  \"files.trimTrailingWhitespace\": true\n}\n"
