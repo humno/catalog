@@ -51,13 +51,16 @@ local = ["cache/"]
   | class | what happens to it |
   |---|---|
   | `settings` | into git through chezmoi; those also listed in `encrypted` are secrets, encrypted with age |
-  | `portable` | a synced folder with a priority, linked into the app's location on each OS |
-  | `backup` | kept by the backup, not carried to other devices |
+  | `portable` | a synced folder at `files.priority`, linked into the app's location on each OS |
+  | `backup` | a synced folder at priority 0: it stays on its device and the cluster keeps a copy per device |
   | `local` | never leaves the device |
 
   A path has one spelling: no `:`, no backslash, and no `.`, `..` or empty segment inside it. It is in at most one
   class, and the most specific path wins, so `local = ["assets/"]` carves a folder out of `portable = ["."]`. `own_sync = true` says the app carries its data itself through an account: nothing is synced,
   and only `local` may be listed. `files` other than `own_sync` needs `locations`. An app with no `files` is local.
+  A `portable` or `backup` path is carried as one synced folder, so it is `.` or a folder ending in `/`, without
+  `*`. `priority`, an integer from 0 to 100, is the priority of the `portable` paths (essential 80 and up, working
+  50 to 79), required when `portable` lists a path and refused otherwise.
 - `sources` names where every location and path was read: the app's documentation or a seed
   (`mackup:<cfg>`, `ludusavi:<title>`). `unverified` lists the keys nobody has confirmed yet, as dotted paths
   (`locations.flatpak`, `files.portable`), so a key that itself contains a dot cannot be named; `notes` is free
